@@ -1,0 +1,4 @@
+{"seq": 1, "ts": "2026-12-10T14:02:11Z", "kind": "user_turn", "text": "The changelog generator is dropping sessions that span midnight. Fix the date bucketing.", "source_line": 1}
+{"seq": 2, "ts": "2026-12-10T14:02:40Z", "kind": "assistant_turn", "text": "The bucket key uses the session start date only. I will bucket by event date and keep a session index for cross-midnight sessions instead of splitting them.", "source_line": 2}
+{"seq": 3, "ts": "2026-12-10T14:03:05Z", "kind": "file_edit", "paths": ["src/agent_build_journal/changelog.py"], "text": "Bucket events by event date; index sessions separately.", "source_line": 3}
+{"seq": 4, "ts": "2026-12-10T14:04:12Z", "kind": "command", "text": "pytest tests/test_changelog.py -q", "source_line": 4}
