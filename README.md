@@ -24,7 +24,7 @@ person confidently supervise an AI engineering workforce.
 
 ## Core differentiator: claimed versus verified work
 
-The dashboard separates what an agent said it did from what can be
+The planned dashboard separates what an agent said it did from what can be
 independently established:
 
 - What the agent claimed.
@@ -38,27 +38,40 @@ Unknown stays labeled unknown. The tool never manufactures certainty the
 evidence cannot support. Unsupported completion claims are flagged, not
 repeated.
 
-## What Phase 1 does
+## What exists today
 
-- Ingests session transcripts from multiple terminal coding harnesses
-  (JSONL, Markdown, CLI transcripts) into a unified event schema.
-- Attributes Git commits and diff hunks back to the originating agent session
-  using timestamp-window alignment, path overlap, and hunk-similarity scoring,
-  with calibrated confidence scores. Overlapping sessions, amended commits,
-  and manual human edits are handled explicitly.
-- Extracts architectural decisions, trade-offs, and rejected alternatives per
-  session, with strict source-line citations back to the raw transcript. No
-  uncited rationale passes validation.
-- Tracks test results, project timelines, and searchable human decisions.
-- Generates session handoffs so work can resume without lost context.
-- Detects unsupported completion claims against filesystem, Git, and test
-  evidence.
-- Filters secrets and sensitive information before anything is indexed or
+Early development, actively being worked on. In the repo today:
+
+- A written event schema for coding sessions (`docs/event-schema.md`).
+- One synthetic sample session used for tests (`fixtures/`).
+- Two tests that check the sample session reads correctly and every event
+  points back to its source line.
+- This roadmap, written from running a real multi-agent hub and review
+  loop daily.
+
+The engine itself is not built yet. That is the work ahead, and this README
+keeps planned features labeled as planned so nobody has to guess what is
+real today.
+
+## What Phase 1 is being built to do
+
+- Read session transcripts from different coding tools into one shared
+  format.
+- Link Git commits back to the agent session that produced them, and say
+  how sure the link is. Overlapping sessions, changed commits, and manual
+  human edits get handled openly, not guessed away.
+- Pull out decisions and rejected alternatives from each session, each one
+  tied to the exact transcript line it came from. No citation, no entry.
+- Track test results, project timelines, and searchable human decisions.
+- Write session handoffs so work can resume without lost context.
+- Flag unsupported done claims by checking them against files, Git, and
+  test evidence.
+- Filter secrets and sensitive information before anything is indexed or
   shared.
-- Stores sessions, attributions, and decisions in a local SQLite/DuckDB index
-  for fast filtering by file path, date range, topic, or confidence.
-- Generates a dated Markdown changelog and decision ledger via CLI, with a
-  lightweight local web UI to inspect commit-to-transcript links side by side.
+- Store sessions and decisions in a local database on the developer's own
+  machine, searchable by file, date, topic, or confidence.
+- Generate a dated Markdown changelog and decision record from the command
+  line, with a simple local page to inspect links side by side.
 
 ```mermaid
 flowchart TD
@@ -151,10 +164,11 @@ projects is imported into this tool or its test data.
 
 ## Status
 
-Early development, actively being worked on. Phase 1 (core engine,
-attribution, and verification) is in progress: event schema, transcript
-parsers, Git diff-hunk walker, attribution engine, local index, Markdown
-changelog generator.
+Early development, actively being worked on. Done so far: event schema,
+synthetic sample session, and the first tests. Next: transcript readers,
+the linking engine, claimed versus verified checks, the local index, and
+the changelog generator. Nothing in the Phase 1 list above should be read
+as finished until it lands here with tests.
 
 ## Targets
 
