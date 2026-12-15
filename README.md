@@ -60,7 +60,27 @@ repeated.
 - Generates a dated Markdown changelog and decision ledger via CLI, with a
   lightweight local web UI to inspect commit-to-transcript links side by side.
 
+```mermaid
+flowchart TD
+    A[Agent Fleet Operations Platform] --> B[Build Journal]
+    A --> C[Operations Monitor]
+    A --> D[Permission Firewall]
+    A --> E[Council Board]
+    B --> F[Verified development history]
+    C --> G[Cost and session health]
+    D --> H[Human approval controls]
+    E --> I[Coordination and accountability]
+    F --> J[Unified operator dashboard]
+    G --> J
+    H --> J
+    I --> J
+```
+
 ## Roadmap
+
+Four product phases, then a commercial platform phase if the earlier phases
+earn it. Phase names and outcomes are public. Implementation details stay
+private until they ship.
 
 - Phase 1, Build Journal: verified development history, attribution,
   decisions, handoffs, claimed versus verified checks. Independently useful
@@ -80,6 +100,46 @@ repeated.
 
 Verification comes before sophisticated cost tracking. Knowing whether work
 is real matters more than knowing what it cost.
+
+## Why it saves time
+
+Less re-explaining context to agents. Less duplicate work. Faster catching of unsupported done claims. Clean handoffs between agents without losing decisions. A clear audit trail when something breaks. One person can supervise many agents without babysitting every chat.
+
+## How it makes money
+
+Free local journal for individual builders. Paid plans for teams that need a shared dashboard, claimed versus verified checks across the team, cost and stalled session alerts, permission approvals, and hosted sync of redacted summaries. Per seat monthly pricing, like other developer tools. Larger teams pay for audit history and compliance reporting: who authorized what, what changed, and what proof supports it.
+
+## Competition
+
+Good tools already cover parts of this problem, which validates it.
+
+- Entire links agent sessions to Git commits with checkpoints, search, handoffs, and project memory, and is growing into a Git hosting and review platform.
+- sessionFlow indexes local coding agent sessions across tools into one searchable history with continuation handoffs.
+- AgentsView gives a local searchable archive of sessions with activity and cost reporting.
+- Handoff Check and similar small tools verify specific handoff claims against file and Git evidence.
+- LangSmith, Langfuse, and similar platforms trace model calls, costs, and evaluations for teams building AI applications.
+
+Agent Build Journal focuses on the operator layer those tools leave open: one person supervising many agents across repositories and tools, with every completion claim classified as verified, unsupported, or unknown against filesystem, Git, test, and human authorization evidence. Local first, no hosting migration required, unknown stays labeled unknown.
+
+## Why it is hard to copy
+
+The code alone is not the defense. Any good team could build a session
+recorder. The defense is accumulated proof and workflow:
+
+- Lived data: this tool is built from a real multi-agent hub and review loop
+  run daily, including the failures, unsupported done claims, and handoffs
+  that shaped the design. That case history cannot be copied from a feature
+  list.
+- Trust record: every completion claim is classified as verified,
+  unsupported, or unknown, with receipts. A team that switches tools loses
+  that history.
+- Cross-tool neutrality: it works across agents and repositories instead of
+  tying the user to one vendor, model, or hosting platform.
+- Operator workflow: assignments, approvals, handoffs, and independent
+  review in one place, not just logs. Daily habits are sticky.
+- Distribution: open source local journal first, paid team layer later.
+
+The moat is judgment data and trust, not secret code.
 
 ## Data isolation
 
